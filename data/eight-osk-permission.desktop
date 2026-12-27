@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=On-Screen Keyboard (typing permission)
+Comment=Lets the on-screen keyboard send key presses through KWin. Not meant to be started directly.
+Exec="@LIBDIR@/eight-osk" "@LIBDIR@/osk.py"
+Icon=input-keyboard-virtual
+NoDisplay=true
+X-KDE-Wayland-Interfaces=org_kde_kwin_fake_input

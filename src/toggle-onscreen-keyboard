@@ -1,0 +1,17 @@
+#!/bin/sh
+# Show the on-screen keyboard, or close it if it is already open.
+#
+# KWin only lets a program type into other windows when a .desktop file names that
+# exact program, so the keyboard runs with its own copy of the Python interpreter.
+# The copy is refreshed here whenever the system's Python has been updated.
+set -eu
+dir="@LIBDIR@"
+copy="$dir/eight-osk"
+python=$(readlink -f /usr/bin/python3)
+
+if ! cmp -s "$python" "$copy"; then
+    cp -f "$python" "$copy.new"
+    chmod 755 "$copy.new"
+    mv -f "$copy.new" "$copy"
+fi
+exec "$copy" "$dir/osk.py" "$@"
